@@ -1,0 +1,38 @@
+# A more aggressive setup for an organization that wants a tidy house.
+# Still nothing happens without --apply.
+owner: my-org
+exclude_repos: ["*-archive", "my-org/website"]
+
+branches:
+  delete_merged: true
+  delete_stale: true          # also delete unmerged branches untouched for 180 days
+  stale_days: 180
+  protect: [main, "release/*", "hotfix/*"]
+
+pull_requests:
+  stale_days: 60
+  close: true
+  exempt_drafts: true
+
+issues:
+  stale_days: 365
+  close: true
+  comment: >-
+    Closing after {days} days without activity. If this still matters,
+    reopen it with a short update and we will take another look.
+
+workflow_runs:
+  older_than_days: 14
+  keep_latest: 3
+
+artifacts:
+  older_than_days: 3
+  min_size_mb: 1
+
+labels:
+  delete: true
+  keep: [triage, "priority: high"]
+
+archive:
+  inactive_days: 730
+  archive: false

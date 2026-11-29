@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a new check, action or option
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What clutter are you trying to clean up?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Config keys, CLI flags, what the report should say.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: GitHub API endpoints involved
+      description: Links to the REST docs help a lot.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on this

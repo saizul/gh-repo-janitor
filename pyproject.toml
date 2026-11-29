@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gh-repo-janitor"
+version = "0.1.0"
+description = "Find and clean up GitHub clutter across a user or org: merged and stale branches, stale PRs and issues, old workflow runs and artifacts, unused labels. Dry run by default."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Saizul Amin", email = "hello@saizul.com" }]
+keywords = ["github", "cleanup", "branches", "github-actions", "artifacts", "stale", "cli", "devops"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.27",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+    "types-PyYAML>=6.0",
+    "build>=1.2",
+]
+
+[project.urls]
+Homepage = "https://github.com/saizul/gh-repo-janitor"
+Issues = "https://github.com/saizul/gh-repo-janitor/issues"
+Changelog = "https://github.com/saizul/gh-repo-janitor/blob/main/CHANGELOG.md"
+
+[project.scripts]
+gh-repo-janitor = "gh_repo_janitor.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gh_repo_janitor"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "CHANGELOG.md", "LICENSE", "action.yml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "S"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]

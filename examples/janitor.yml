@@ -1,0 +1,67 @@
+# gh-repo-janitor configuration. Every key is optional; shown values are the defaults
+# unless noted. Nothing is changed unless you pass --apply.
+
+# owner: my-org              # user or organization (or pass --owner)
+# repos: [api, web]          # limit to these repos (name or owner/name); empty = all
+exclude_repos: []            # glob patterns, e.g. ["*-archive", "my-org/legacy-*"]
+include_forks: false
+include_archived: false
+max_repos: 0                 # 0 = no limit
+
+branches:
+  enabled: true
+  delete_merged: true        # merged branches are deleted on --apply
+  stale_days: 120
+  delete_stale: false        # stale but unmerged branches are only reported
+  protect: [main, master, develop, dev, "release/*", gh-pages]
+  skip_open_pr_heads: true   # never touch a branch that backs an open PR
+  max_branches: 500          # per repo
+
+pull_requests:
+  enabled: true
+  stale_days: 90
+  close: false
+  exempt_drafts: false
+  exempt_labels: [pinned, security, keep]
+  comment: >-
+    Closing this as it has had no activity for {days} days.
+    Feel free to reopen if it is still relevant.
+
+issues:
+  enabled: true
+  stale_days: 180
+  close: false
+  exempt_labels: [pinned, security, keep]
+
+workflow_runs:
+  enabled: true
+  older_than_days: 30
+  keep_latest: 5             # always keep the newest N runs of each workflow
+  delete: true
+  max_runs: 2000             # per repo, newest first
+
+artifacts:
+  enabled: true
+  older_than_days: 7
+  min_size_mb: 0
+  include_expired: false     # expired artifacts no longer count toward storage
+  delete: true
+
+labels:
+  enabled: true
+  keep_default_labels: true  # bug, enhancement, good first issue, ...
+  keep: []
+  delete: false
+
+hygiene:
+  enabled: true
+  require_description: true
+  require_license: true
+  require_topics: true
+  skip_private: false
+
+archive:
+  enabled: true
+  inactive_days: 365
+  archive: false             # archiving is opt-in
+  require_no_open_issues: true
